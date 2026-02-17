@@ -1,0 +1,215 @@
+{
+    "claim_id": "11",
+    "identity_info": {
+        "patient_name": "JOHN MICHAEL SMITH",
+        "date_of_birth": "15-MAR-1985",
+        "id_number": "ID-987-654-321",
+        "policy_number": null,
+        "address": "456 Oak Street, Apt 12B Springfield, IL 62701"
+    },
+    "discharge_summary": {
+        "hospital_name": "CITY MEDICAL CENTER",
+        "admission_date": "January 20, 2025",
+        "discharge_date": "January 25, 2025",
+        "diagnosis": "Community Acquired Pneumonia (CAP)",
+        "treatment_given": "IV antibiotics (Ceftriaxone 1g daily), Amoxicillin 500mg TID x 7 days, Acetaminophen 500mg PRN for pain",
+        "physician_name": "Dr. Sarah Johnson, MD"
+    },
+    "itemized_bill": {
+        "items": [
+            {
+                "item_name": "Room Charges - Semi-Private (5 days)",
+                "quantity": "5",
+                "unit_price": "$200.00",
+                "total_price": "$1,000.00"
+            },
+            {
+                "item_name": "Admission Fee",
+                "quantity": "1",
+                "unit_price": "$150.00",
+                "total_price": "$150.00"
+            },
+            {
+                "item_name": "Emergency Room Services",
+                "quantity": "1",
+                "unit_price": "$500.00",
+                "total_price": "$500.00"
+            },
+            {
+                "item_name": "Physician Consultation - Dr. Sarah Johnson",
+                "quantity": "5",
+                "unit_price": "$150.00",
+                "total_price": "$750.00"
+            },
+            {
+                "item_name": "Chest X-Ray",
+                "quantity": "2",
+                "unit_price": "$120.00",
+                "total_price": "$240.00"
+            },
+            {
+                "item_name": "CT Scan - Chest",
+                "quantity": "1",
+                "unit_price": "$800.00",
+                "total_price": "$800.00"
+            },
+            {
+                "item_name": "Complete Blood Count (CBC)",
+                "quantity": "3",
+                "unit_price": "$45.00",
+                "total_price": "$135.00"
+            },
+            {
+                "item_name": "Blood Culture Test",
+                "quantity": "2",
+                "unit_price": "$80.00",
+                "total_price": "$160.00"
+            },
+            {
+                "item_name": "Arterial Blood Gas Analysis",
+                "quantity": "1",
+                "unit_price": "$95.00",
+                "total_price": "$95.00"
+            },
+            {
+                "item_name": "IV Fluids - Normal Saline",
+                "quantity": "10",
+                "unit_price": "$25.00",
+                "total_price": "$250.00"
+            },
+            {
+                "item_name": "Injection - Ceftriaxone 1g",
+                "quantity": "5",
+                "unit_price": "$30.00",
+                "total_price": "$150.00"
+            },
+            {
+                "item_name": "Injection - Paracetamol",
+                "quantity": "6",
+                "unit_price": "$8.00",
+                "total_price": "$48.00"
+            },
+            {
+                "item_name": "Nebulization Treatment",
+                "quantity": "4",
+                "unit_price": "$35.00",
+                "total_price": "$140.00"
+            },
+            {
+                "item_name": "Oxygen Therapy (per hour)",
+                "quantity": "48",
+                "unit_price": "$5.00",
+                "total_price": "$240.00"
+            },
+            {
+                "item_name": "Nursing Care (per day)",
+                "quantity": "5",
+                "unit_price": "$100.00",
+                "total_price": "$500.00"
+            },
+            {
+                "item_name": "ICU Monitoring Equipment",
+                "quantity": "2",
+                "unit_price": "$200.00",
+                "total_price": "$400.00"
+            },
+            {
+                "item_name": "Physiotherapy Session",
+                "quantity": "3",
+                "unit_price": "$60.00",
+                "total_price": "$180.00"
+            },
+            {
+                "item_name": "Medical Supplies & Consumables",
+                "quantity": "1",
+                "unit_price": "$250.00",
+                "total_price": "$250.00"
+            },
+            {
+                "item_name": "Laboratory Processing Fee",
+                "quantity": "1",
+                "unit_price": "$75.00",
+                "total_price": "$75.00"
+            },
+            {
+                "item_name": "Pharmacy Dispensing Fee",
+                "quantity": "1",
+                "unit_price": "$50.00",
+                "total_price": "$50.00"
+            },
+            {
+                "item_name": "Amoxicillin 500mg Capsules",
+                "quantity": "21",
+                "unit_price": "$1.50",
+                "total_price": "$31.50"
+            },
+            {
+                "item_name": "Acetaminophen 500mg Tablets",
+                "quantity": "20",
+                "unit_price": "$0.80",
+                "total_price": "$16.00"
+            },
+            {
+                "item_name": "Cetirizine 10mg Tablets",
+                "quantity": "10",
+                "unit_price": "$0.90",
+                "total_price": "$9.00"
+            },
+            {
+                "item_name": "Omeprazole 20mg Capsules",
+                "quantity": "14",
+                "unit_price": "$1.20",
+                "total_price": "$16.80"
+            },
+            {
+                "item_name": "Albuterol Inhaler",
+                "quantity": "1",
+                "unit_price": "$35.00",
+                "total_price": "$35.00"
+            },
+            {
+                "item_name": "Vitamin D3 1000 IU",
+                "quantity": "30",
+                "unit_price": "$0.40",
+                "total_price": "$12.00"
+            },
+            {
+                "item_name": "Probiotic Capsules",
+                "quantity": "30",
+                "unit_price": "$0.85",
+                "total_price": "$25.50"
+            },
+            {
+                "item_name": "Saline Nasal Spray",
+                "quantity": "1",
+                "unit_price": "$8.50",
+                "total_price": "$8.50"
+            },
+            {
+                "item_name": "Antiseptic Mouthwash",
+                "quantity": "1",
+                "unit_price": "$12.00",
+                "total_price": "$12.00"
+            },
+            {
+                "item_name": "Digital Thermometer",
+                "quantity": "1",
+                "unit_price": "$15.00",
+                "total_price": "$15.00"
+            },
+            {
+                "item_name": "Medication Counseling",
+                "quantity": "1",
+                "unit_price": "$25.00",
+                "total_price": "$25.00"
+            },
+            {
+                "item_name": "Home Delivery Service",
+                "quantity": "1",
+                "unit_price": "$10.00",
+                "total_price": "$10.00"
+            }
+        ],
+        "total_amount": "$6,625.00"
+    }
+}

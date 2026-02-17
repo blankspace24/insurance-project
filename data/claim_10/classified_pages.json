@@ -1,0 +1,38 @@
+{
+    "claim_forms": [
+        1
+    ],
+    "cheque_or_bank_details": [
+        2
+    ],
+    "identity_document": [
+        3
+    ],
+    "itemized_bill": [
+        9,
+        10
+    ],
+    "discharge_summary": [
+        4,
+        17
+    ],
+    "prescription": [
+        5
+    ],
+    "investigation_report": [
+        6,
+        11,
+        12,
+        18
+    ],
+    "cash_receipt": [
+        7
+    ],
+    "other": [
+        8,
+        13,
+        14,
+        15,
+        16
+    ]
+}
