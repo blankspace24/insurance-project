@@ -1,3 +1,8 @@
 mistralai
 pdfplumber
 langgraph
+langsmith
+python-dotenv
+fastapi
+uvicorn
+python-multipart

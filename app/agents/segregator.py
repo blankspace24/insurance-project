@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from typing import List, Dict
+from langsmith import traceable
 from app.utils.llm import call_mistral
 
 # Logger Configuration
@@ -22,6 +23,8 @@ VALID_CATEGORIES = {
     "cash_receipt",
     "other"
 }
+
+
 # Helper: Normalize Label
 def normalize_label(label: str) -> str:
     logger.debug(f"Raw LLM label: {label}")
@@ -40,10 +43,14 @@ def normalize_label(label: str) -> str:
 
     logger.warning(f"Label not recognized, defaulting to 'other': {label}")
     return "other"
-# LLM Classification (Single Page)
+
+
+# LLM Classification (Single Page) — traced as a chain in LangSmith
+@traceable(name="classify_page_llm", run_type="chain")
 def classify_page_llm(page: dict) -> str:
     """
     Classify a single page using LLM.
+    Traced by LangSmith as a chain — captures page input and predicted category.
     """
 
     page_no = page.get("page_no", "unknown")
@@ -75,7 +82,7 @@ TABLES:
 
     try:
         logger.debug(f"Calling LLM for page {page_no}")
-        response = call_mistral(prompt)
+        response = call_mistral(prompt, caller="segregator")
 
         logger.debug(f"LLM raw response for page {page_no}: {response}")
 
@@ -87,6 +94,7 @@ TABLES:
     except Exception:
         logger.exception(f"LLM classification failed for page {page_no}")
         return "other"
+
 
 # Async Wrapper (Parallel Safe)
 async def classify_page_async(page: Dict) -> Dict:
@@ -122,6 +130,7 @@ async def classify_page_async(page: Dict) -> Dict:
         logger.debug(f"Final label set for page {page_no}: {label}")
 
         return page
+
 
 # Main Parallel Segregator
 async def segregate_pages(pages: List[Dict]) -> Dict[str, List[int]]:

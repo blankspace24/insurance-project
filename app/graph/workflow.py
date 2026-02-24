@@ -1,4 +1,5 @@
 import logging
+from langsmith import traceable
 from langgraph.graph import StateGraph, END
 
 from app.graph.state import ClaimState
@@ -14,9 +15,15 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 
 
+@traceable(name="build_graph", run_type="chain")
 def build_graph():
     """
-    Build LangGraph workflow for claim processing.
+    Build and compile the LangGraph workflow for claim processing.
+
+    LangSmith tracing is automatic for LangGraph when LANGCHAIN_TRACING_V2=true.
+    Each node execution (segregator → id_agent → discharge_agent → bill_agent → aggregator)
+    will appear as a child span inside the top-level graph run in the dashboard.
+    The @traceable on build_graph traces the graph construction itself (one-time at startup).
     """
 
     logger.info("Initializing LangGraph for claim processing.")

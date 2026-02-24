@@ -1,11 +1,13 @@
 import json
 import re
 import logging
+from langsmith import traceable
 from app.utils.llm import call_mistral
 
-# Configure logger (you can move this to a central logging config)
+# Configure logger
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
+
 
 def safe_json_parse(response: str) -> dict:
     try:
@@ -33,9 +35,12 @@ def safe_json_parse(response: str) -> dict:
         logger.error("No JSON object found in LLM response.")
         return {}
 
+
+@traceable(name="extract_bill_info", run_type="chain")
 def extract_bill_info(text: str) -> dict:
     """
     Extract itemized billing information.
+    Traced by LangSmith as a chain run — captures input text and extracted JSON output.
     """
 
     logger.info("Starting bill information extraction.")
@@ -69,7 +74,7 @@ Document:
 
     try:
         logger.info("Calling Mistral LLM for bill extraction.")
-        response = call_mistral(prompt)
+        response = call_mistral(prompt, caller="bill_agent")
 
         logger.debug(f"Raw LLM response: {response}")
 

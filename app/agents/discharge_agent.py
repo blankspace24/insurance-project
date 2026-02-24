@@ -1,11 +1,13 @@
 import json
 import re
 import logging
+from langsmith import traceable
 from app.utils.llm import call_mistral
 
-# Logger configuration (move to central config if you already have one)
+# Logger configuration
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
+
 
 def safe_json_parse(response: str) -> dict:
     try:
@@ -37,9 +39,12 @@ def safe_json_parse(response: str) -> dict:
         logger.exception("Unexpected error during JSON parsing.")
         return {}
 
+
+@traceable(name="extract_discharge_info", run_type="chain")
 def extract_discharge_info(text: str) -> dict:
     """
     Extract discharge summary details.
+    Traced by LangSmith as a chain run — captures input text and extracted JSON output.
     """
 
     logger.info("Starting discharge summary extraction.")
@@ -68,7 +73,7 @@ Document:
 
     try:
         logger.info("Calling Mistral LLM for discharge extraction.")
-        response = call_mistral(prompt)
+        response = call_mistral(prompt, caller="discharge_agent")
 
         logger.debug(f"Raw LLM response: {response}")
 
